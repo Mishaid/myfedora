@@ -4,13 +4,20 @@
   connection: local
 
   roles:
-    - vscode
-    - flatpak
-    - gnome
-    - dnf
-    - syncthing
-    - ssh-client
-    - git
+    - role: vscode
+      tags: vscode
+    - role: flatpak
+      tags: flatpak
+    - role: gnome
+      tags: gnome
+    - role: dnf
+      tags: dnf
+    - role: syncthing
+      tags: syncthing
+    - role: ssh-client
+      tags: ssh-client
+    - role: git
+      tags: git
 
   tasks:
     - name: Set a hostname
