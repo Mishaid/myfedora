@@ -1,0 +1,60 @@
+# Configure dconf settings
+- name: Set dark theme
+  community.general.dconf:
+    key: "/org/gnome/desktop/interface/color-scheme"
+    value: "'prefer-dark'"
+    state: present
+
+- name: Set accent color
+  community.general.dconf:
+    key: "/org/gnome/desktop/interface/accent-color"
+    value: "'blue'"
+    state: present
+
+- name: Set window buttons layout
+  community.general.dconf:
+    key: "/org/gnome/desktop/wm/preferences/button-layout"
+    value: "'appmenu:minimize,maximize,close'"
+    state: present
+
+- name: Set input source
+  community.general.dconf:
+    key: "/org/gnome/desktop/input-sources/sources"
+    value: "[('xkb', 'us'), ('xkb', 'ru')]"
+    state: present
+
+- name: Set time format
+  community.general.dconf:
+    key: "/org/gnome/desktop/interface/clock-format"
+    value: "'24h'"
+    state: present
+
+- name: Set first day of the week
+  community.general.dconf:
+    key: "/org/gnome/desktop/calendar/week-start-day"
+    value: "'monday'"
+    state: present
+
+- name: Set home folder shortcut
+  community.general.dconf:
+    key: "/org/gnome/settings-daemon/plugins/media-keys/home"
+    value: "['<Super>e']"
+    state: present
+
+- name: Set hide all windows shortcut
+  community.general.dconf:
+    key: "/org/gnome/desktop/wm/keybindings/show-desktop"
+    value: "['<Super>d']"
+    state: present
+
+- name: Set power-off shortcut
+  community.general.dconf:
+    key: "/org/gnome/settings-daemon/plugins/media-keys/shutdown"
+    value: "['<Control><Alt>Delete']"
+    state: present
+
+- name: Disable log out shortcut
+  community.general.dconf:
+    key: "/org/gnome/settings-daemon/plugins/media-keys/logout"
+    value: "@as []"
+    state: present
