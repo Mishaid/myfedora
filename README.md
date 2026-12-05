@@ -26,7 +26,7 @@ Requirements:
 
 ---
 
-`myfedora44.yaml` combines all roles and tasks. To run it use this command:
+`myfedora45.yaml` combines all roles and tasks. To run it use this command:
 ```bash
 ansible-playbook myfedora45.yaml -K
 ```
