@@ -1,5 +1,5 @@
 ---
-- name: My fedora44 configuration
+- name: My fedora45 configuration
   hosts: localhost
   connection: local
 
