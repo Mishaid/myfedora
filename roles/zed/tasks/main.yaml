@@ -1,0 +1,32 @@
+- name: Check Zed installed
+  ansible.builtin.stat:
+    path: "{{ zed_bin_path }}"
+  register: zed_installed_flag
+
+- name: Download Zed install script
+  ansible.builtin.get_url:
+    url: "https://zed.dev/install.sh"
+    dest: /tmp/zed-install.sh
+    owner: mishaid
+    mode: '0744'
+  when: not zed_installed_flag.stat.exists
+
+- name: Install Zed
+  ansible.builtin.shell: "/tmp/zed-install.sh"
+  args:
+    executable: "/bin/bash"
+    creates: "{{ zed_bin_path }}"
+
+- name: Create Zed config directory
+  ansible.builtin.file:
+    path: "{{ ansible_facts['env']['HOME'] }}/.config/zed"
+    state: directory
+    mode: '0755'
+
+- name: Configure Zed
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/zed_settings.json"
+    dest: "{{ ansible_facts['env']['HOME'] }}/.config/zed/settings.json"
+    owner: "{{ ansible_facts['env']['USER'] }}"
+    group: "{{ ansible_facts['env']['USER'] }}"
+    mode: '0600'

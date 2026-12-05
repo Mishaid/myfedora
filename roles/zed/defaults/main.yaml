@@ -1,0 +1,1 @@
+zed_bin_path: "{{ ansible_facts['env']['HOME'] }}/.local/zed.app/bin/zed"

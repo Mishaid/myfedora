@@ -1,3 +1,4 @@
 .gitconfig*
 ssh_config
 .zed
+zed_settings.json
