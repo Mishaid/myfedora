@@ -40,18 +40,6 @@
     cmd: gnome-extensions install /tmp/appindicatorsupport@rgcjonas.gmail.com.zip
     creates: /home/mishaid/.local/share/gnome-shell/extensions/appindicatorsupport@rgcjonas.gmail.com/metadata.json
 
-- name: Download Gnome Gtk4 Desktop Icons NG
-  ansible.builtin.get_url:
-    url: https://gitlab.com/smedius/desktop-icons-ng/-/jobs/14292421007/artifacts/raw/dist/gtk4-ding@smedius.gitlab.com.zip
-    dest: /tmp/gtk4-ding@smedius.gitlab.com.zip
-    owner: mishaid
-    mode: '0644'
-
-- name: Install Gnome Gtk4 Desktop Icons NG
-  ansible.builtin.command:
-    cmd: gnome-extensions install /tmp/gtk4-ding@smedius.gitlab.com.zip
-    creates: /home/mishaid/.local/share/gnome-shell/extensions/gtk4-ding@smedius.gitlab.com/metadata.json
-
 - name: Restore Gnome extension settings from file
   ansible.builtin.shell:
     cmd: dconf load /org/gnome/shell/extensions/ < "{{ playbook_dir }}/gnome_ext_bakup.txt"
