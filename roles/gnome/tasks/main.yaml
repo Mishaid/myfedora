@@ -9,34 +9,37 @@
 # Gnome icons and cursor
 - name: Creat ~/.icon
   ansible.builtin.file:
-    path: /home/mishaid/.icons
+    path: "{{ ansible_facts.env.HOME }}/.icons"
     state: directory
-    owner: mishaid
-    group: mishaid
+    owner: "{{ ansible_facts.env.USER }}"
+    group: "{{ ansible_facts.env.USER }}"
     mode: '770'
 
 - name: Exteract icons theme
   ansible.builtin.unarchive:
-    src: Fluent.tar.xz
-    dest: /home/mishaid/.icons/
-    owner: mishaid
-    group: mishaid
+    src: "{{ item }}"
+    dest: "{{ ansible_facts.env.HOME }}/.icons/"
+    owner: "{{ ansible_facts.env.USER }}"
+    group: "{{ ansible_facts.env.USER }}"
     mode: '770'
+  with_fileglob: "{{ playbook_dir }}/files/icons-*"
+  register: icons_res
 
 - name: Exteract cursor theme
   ansible.builtin.unarchive:
-    src: volantes_cursors.tar.xz
-    dest: /home/mishaid/.icons/
-    owner: mishaid
-    group: mishaid
+    src: "{{ item }}"
+    dest: "{{ ansible_facts.env.HOME }}/.icons/"
+    owner: "{{ ansible_facts.env.USER }}"
+    group: "{{ ansible_facts.env.USER }}"
     mode: '770'
+  with_fileglob: "{{ playbook_dir }}/files/cursor-*"
 
 - name: Set cursor theme
-  ansible.builtin.command:
-    cmd: gsettings set org.gnome.desktop.interface cursor-theme 'volantes_cursors'
+  ansible.builtin.shell: "gsettings set org.gnome.desktop.interface cursor-theme {{ item | regex_search('cursor-(.*?)\\.tar', '\\1') | first }}"
   changed_when: false
+  with_fileglob: "{{ playbook_dir }}/files/cursor-*"
 
 - name: Set icon theme
-  ansible.builtin.command:
-    cmd: gsettings set org.gnome.desktop.interface icon-theme 'Fluent'
+  ansible.builtin.shell: "gsettings set org.gnome.desktop.interface icon-theme {{ item | regex_search('icons-(.*?)\\.tar', '\\1') | first }}"
   changed_when: false
+  with_fileglob: "{{ playbook_dir }}/files/icons-*"
