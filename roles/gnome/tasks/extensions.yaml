@@ -42,5 +42,5 @@
 
 - name: Restore Gnome extension settings from file
   ansible.builtin.shell:
-    cmd: dconf load /org/gnome/shell/extensions/ < "{{ playbook_dir }}/gnome_ext_bakup.txt"
+    cmd: dconf load /org/gnome/shell/extensions/ < "{{ playbook_dir }}/files/gnome_ext_bakup.txt"
   changed_when: false

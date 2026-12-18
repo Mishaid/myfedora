@@ -25,7 +25,7 @@
 
 - name: Configure Zed
   ansible.builtin.copy:
-    src: "{{ playbook_dir }}/zed_settings.json"
+    src: "{{ playbook_dir }}/files/zed_settings.json"
     dest: "{{ ansible_facts['env']['HOME'] }}/.config/zed/settings.json"
     owner: "{{ ansible_facts['env']['USER'] }}"
     group: "{{ ansible_facts['env']['USER'] }}"

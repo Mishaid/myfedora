@@ -6,4 +6,4 @@
     owner: mishaid
     group: mishaid
     mode: '700'
-  with_fileglob: "{{ playbook_dir }}/.gitconfig*"
+  with_fileglob: "{{ playbook_dir }}/files/.gitconfig*"

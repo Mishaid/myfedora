@@ -8,7 +8,7 @@
 
 - name: Copy user ssh config
   ansible.builtin.copy:
-    src: "{{ playbook_dir }}/ssh_config"
+    src: "{{ playbook_dir }}/files/ssh_config"
     dest: "{{ ansible_facts.env.HOME }}/.ssh/config"
     owner: "{{ ansible_facts.env.USER }}"
     group: "{{ ansible_facts.env.USER }}"
