@@ -20,3 +20,4 @@ dnf_packages_to_install:
   - g4music
   - discord
   - telegram-desktop
+  - cowsay
