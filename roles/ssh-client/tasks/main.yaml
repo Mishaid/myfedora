@@ -1,7 +1,15 @@
-- name: Insert ssh client config into main config
-  ansible.builtin.blockinfile:
-    path: /etc/ssh/ssh_config
-    append_newline: true
-    prepend_newline: true
-    block: "{{ lookup('file', './files/ssh_config') }}"
-  become: true
+- name: Create .ssh directory
+  ansible.builtin.file:
+    path: "{{ ansible_facts.env.HOME }}/.ssh"
+    state: directory
+    owner: "{{ ansible_facts.env.USER }}"
+    group: "{{ ansible_facts.env.USER }}"
+    mode: '0700'
+
+- name: Copy user ssh config
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/ssh_config"
+    dest: "{{ ansible_facts.env.HOME }}/.ssh/config"
+    owner: "{{ ansible_facts.env.USER }}"
+    group: "{{ ansible_facts.env.USER }}"
+    mode: '0600'
