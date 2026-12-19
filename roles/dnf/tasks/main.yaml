@@ -45,7 +45,7 @@
   ansible.builtin.get_url:
     url: https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
     dest: /tmp/google-chrome-stable_current_x86_64.rpm
-    owner: mishaid
+    owner: "{{ ansible_facts.env.USER }}"
     mode: '0644'
 
 - name: Install Chrome

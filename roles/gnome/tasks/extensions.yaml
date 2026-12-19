@@ -8,37 +8,37 @@
   ansible.builtin.get_url:
     url: https://github.com/micheleg/dash-to-dock/releases/download/extensions.gnome.org-v110/dash-to-dock@micxgx.gmail.com.zip
     dest: /tmp/dash-to-dock@micxgx.gmail.com.zip
-    owner: mishaid
+    owner: "{{ ansible_facts.env.USER }}"
     mode: '0644'
 
 - name: Install Gnome Dash To Dock
   ansible.builtin.command:
     cmd: gnome-extensions install /tmp/dash-to-dock@micxgx.gmail.com.zip --force
-    creates: /home/mishaid/.local/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com/metadata.json
+    creates: "{{ ansible_facts.env.HOME }}/.local/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com/metadata.json"
 
 - name: Download Gnome Blur My Shell
   ansible.builtin.get_url:
     url: https://github.com/aunetx/blur-my-shell/releases/download/v77/blur-my-shell@aunetx.shell-extension.zip
     dest: /tmp/blur-my-shell@aunetx.shell-extension.zip
-    owner: mishaid
+    owner: "{{ ansible_facts.env.USER }}"
     mode: '0644'
 
 - name: Install Gnome Blur My Shell
   ansible.builtin.command:
     cmd: gnome-extensions install /tmp/blur-my-shell@aunetx.shell-extension.zip --force
-    creates: /home/mishaid/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/metadata.json
+    creates: "{{ ansible_facts.env.HOME }}/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/metadata.json"
 
 - name: Download Gnome AppIndicator
   ansible.builtin.get_url:
     url: https://github.com/ubuntu/gnome-shell-extension-appindicator/releases/download/v66/appindicatorsupport@rgcjonas.gmail.com.zip
     dest: /tmp/appindicatorsupport@rgcjonas.gmail.com.zip
-    owner: mishaid
+    owner: "{{ ansible_facts.env.USER }}"
     mode: '0644'
 
 - name: Install Gnome AppIndicator
   ansible.builtin.command:
     cmd: gnome-extensions install /tmp/appindicatorsupport@rgcjonas.gmail.com.zip
-    creates: /home/mishaid/.local/share/gnome-shell/extensions/appindicatorsupport@rgcjonas.gmail.com/metadata.json
+    creates: "{{ ansible_facts.env.HOME }}/.local/share/gnome-shell/extensions/appindicatorsupport@rgcjonas.gmail.com/metadata.json"
 
 - name: Restore Gnome extension settings from file
   ansible.builtin.shell:

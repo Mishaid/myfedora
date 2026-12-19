@@ -2,8 +2,8 @@
 - name: Copy git configs
   ansible.builtin.copy:
     src: "{{ item }}"
-    dest: /home/mishaid/
-    owner: mishaid
-    group: mishaid
+    dest: "{{ ansible_facts.env.HOME }}"
+    owner: "{{ ansible_facts.env.USER }}"
+    group: "{{ ansible_facts.env.USER }}"
     mode: '700'
   with_fileglob: "{{ playbook_dir }}/files/.gitconfig*"

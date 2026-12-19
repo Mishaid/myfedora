@@ -22,7 +22,7 @@
   tasks:
     - name: Set a hostname
       ansible.builtin.hostname:
-        name: "mishaid-{{ ansible_facts['board_name'] }}"
+        name: "{{ ansible_facts.env.USER }}-{{ ansible_facts['board_name'] }}"
         use: systemd
 
     - name: Update whole system
